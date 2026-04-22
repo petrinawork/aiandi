@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI AND I: A Conversation — Session Summary</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Caveat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #fdf6ec;
+    color: #2d2d2d;
+    padding: 40px 32px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    text-align: center;
+    margin-bottom: 48px;
+    position: relative;
+  }
+  .header-tape {
+    display: inline-block;
+    background: #ffe66d;
+    font-family: 'Caveat', cursive;
+    font-size: 13px;
+    font-weight: 600;
+    color: #7a6200;
+    padding: 4px 16px;
+    border-radius: 2px;
+    margin-bottom: 12px;
+    transform: rotate(-1deg);
+    opacity: 0.85;
+  }
+  .header h1 {
+    font-family: 'Caveat', cursive;
+    font-size: 52px;
+    font-weight: 700;
+    color: #2d2d2d;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .header h1 span { color: #e05c5c; }
+  .header-meta {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 16px;
+  }
+  .participants {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .participant-chip {
+    background: #fff;
+    border: 1.5px solid #e0d6c8;
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 12px;
+    color: #555;
+    font-weight: 600;
+  }
+
+  /* ── SECTION TITLES ── */
+  .section { margin-bottom: 48px; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .section-badge {
+    font-family: 'Caveat', cursive;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .section-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #2d2d2d;
+  }
+  .section-subtitle {
+    font-size: 13px;
+    color: #999;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  /* ── STICKY NOTE GRID ── */
+  .sticky-grid {
+    display: grid;
+    gap: 16px;
+  }
+  .sticky-grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .sticky-grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .sticky-grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+  .sticky-cluster {
+    background: #fff;
+    border-radius: 12px;
+    padding: 18px 18px 14px;
+    border: 1.5px solid #ece4d8;
+    box-shadow: 2px 3px 0px #ddd4c6;
+  }
+  .sticky-cluster h3 {
+    font-family: 'Caveat', cursive;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px dashed;
+  }
+  .sticky-cluster ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .sticky-cluster ul li {
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: #444;
+    padding-left: 14px;
+    position: relative;
+  }
+  .sticky-cluster ul li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  .sticky-cluster ul li .author {
+    font-size: 10.5px;
+    color: #aaa;
+    font-weight: 700;
+    margin-left: 4px;
+  }
+
+  /* cluster colour themes */
+  .green .sticky-cluster  { background: #f0faf2; border-color: #b6e0c0; box-shadow: 2px 3px 0px #a6d4b0; }
+  .green h3               { color: #2d7a47; border-color: #b6e0c0; }
+  .green li::before       { color: #2d7a47; }
+
+  .yellow .sticky-cluster { background: #fffde8; border-color: #f5e07a; box-shadow: 2px 3px 0px #e8d160; }
+  .yellow h3              { color: #7a6200; border-color: #f5e07a; }
+  .yellow li::before      { color: #c8a800; }
+
+  .pink .sticky-cluster   { background: #fff0f4; border-color: #f4b8c8; box-shadow: 2px 3px 0px #e8a0b4; }
+  .pink h3                { color: #b03060; border-color: #f4b8c8; }
+  .pink li::before        { color: #b03060; }
+
+  .blue .sticky-cluster   { background: #f0f4ff; border-color: #b8c8f8; box-shadow: 2px 3px 0px #a0b4f0; }
+  .blue h3                { color: #2040a0; border-color: #b8c8f8; }
+  .blue li::before        { color: #2040a0; }
+
+  .orange .sticky-cluster { background: #fff5ec; border-color: #f8d0a8; box-shadow: 2px 3px 0px #f0bc88; }
+  .orange h3              { color: #b05010; border-color: #f8d0a8; }
+  .orange li::before      { color: #b05010; }
+
+  .purple .sticky-cluster { background: #f8f0ff; border-color: #d8b8f8; box-shadow: 2px 3px 0px #c8a0f0; }
+  .purple h3              { color: #6020a0; border-color: #d8b8f8; }
+  .purple li::before      { color: #6020a0; }
+
+  /* ── QUOTE CALLOUT ── */
+  .quote-band {
+    background: #ffe9cc;
+    border-left: 5px solid #f0a050;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 8px 0 4px;
+    font-family: 'Caveat', cursive;
+    font-size: 15px;
+    color: #7a4000;
+    line-height: 1.5;
+  }
+  .quote-band .q-author {
+    display: block;
+    font-size: 12px;
+    color: #b06020;
+    margin-top: 6px;
+    font-weight: 700;
+  }
+
+  /* ── TENSIONS TABLE ── */
+  .tensions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .tension-card {
+    background: #fff;
+    border: 1.5px solid #ece4d8;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: 2px 3px 0px #ddd4c6;
+  }
+  .tension-card .tension-label {
+    font-family: 'Caveat', cursive;
+    font-size: 16px;
+    font-weight: 700;
+    color: #c04040;
+    margin-bottom: 6px;
+  }
+  .tension-card p {
+    font-size: 12px;
+    color: #666;
+    line-height: 1.5;
+  }
+
+  /* ── TAKEAWAYS ── */
+  .takeaway-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .takeaway-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    border: 1.5px solid #ece4d8;
+    box-shadow: 2px 3px 0px #ddd4c6;
+    position: relative;
+  }
+  .takeaway-card .num {
+    font-family: 'Caveat', cursive;
+    font-size: 32px;
+    font-weight: 700;
+    color: #f0d0a0;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .takeaway-card p {
+    font-size: 12.5px;
+    color: #444;
+    line-height: 1.55;
+  }
+  .takeaway-card p strong { color: #2d2d2d; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    border: none;
+    border-top: 2px dashed #e0d4c4;
+    margin: 40px 0;
+  }
+
+  /* ── SECTION COLOUR BADGES ── */
+  .badge-green  { background: #d0f0da; color: #1e6e38; }
+  .badge-yellow { background: #fff3b0; color: #7a6200; }
+  .badge-pink   { background: #ffd8e4; color: #8c2040; }
+  .badge-blue   { background: #d8e4ff; color: #1830a0; }
+  .badge-orange { background: #ffe4c8; color: #8c3800; }
+  .badge-purple { background: #ead8ff; color: #4c1090; }
+  .badge-red    { background: #ffd8d8; color: #8c2020; }
+
+  /* ── PRINT ── */
+  @media print {
+    body { padding: 20px; }
+    .page-break { page-break-before: always; }
+  }
+
+  /* ── WASHI TAPE DECORATION ── */
+  .washi {
+    display: inline-block;
+    font-family: 'Caveat', cursive;
+    font-size: 12px;
+    padding: 3px 12px;
+    border-radius: 3px;
+    opacity: 0.7;
+    transform: rotate(-1.5deg);
+  }
+  .washi-yellow { background: #ffe66d; color: #7a6200; }
+  .washi-pink   { background: #ffb8cc; color: #8c2040; }
+  .washi-blue   { background: #b8d8ff; color: #1830a0; }
+  .washi-green  { background: #b8f0cc; color: #1e6e38; }
+
+  .emoji-icon { font-size: 20px; line-height: 1; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════ HEADER ═══════════════════════════════ -->
+<div class="header">
+  <div class="header-tape">✦ Internal Design Team Workshop ✦</div>
+  <h1>AI <span>&</span> I</h1>
+  <h1 style="font-size:28px; color:#888; font-family:'Nunito',sans-serif; font-weight:800; margin-top:4px;">A Conversation</h1>
+  <div class="header-meta" style="margin-top:12px;">19 participants · 5 activities · April 2026</div>
+  <div class="participants">
+    <span class="participant-chip">Joanne</span>
+    <span class="participant-chip">Yvette Siow</span>
+    <span class="participant-chip">Petrina</span>
+    <span class="participant-chip">Pui Fang</span>
+    <span class="participant-chip">Luke LIN · MOM/TP</span>
+    <span class="participant-chip">Priya</span>
+    <span class="participant-chip">Gloria Chua</span>
+    <span class="participant-chip">Jocelyn</span>
+    <span class="participant-chip">Yimun</span>
+    <span class="participant-chip">Ansell</span>
+    <span class="participant-chip">Erin Xie</span>
+    <span class="participant-chip">Maw</span>
+    <span class="participant-chip">Selig</span>
+    <span class="participant-chip">Suanne</span>
+    <span class="participant-chip">Wondo Jeong</span>
+    <span class="participant-chip">Rebecca Ng</span>
+    <span class="participant-chip">Reza Ilmi</span>
+    <span class="participant-chip">Zoe Ng</span>
+    <span class="participant-chip">Jose Mella · GovTech</span>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════ ACTIVITY 1 ═══════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <span class="emoji-icon">😶‍🌫️</span>
+    <div>
+      <div class="section-title">How do you feel about AI right now?</div>
+      <div class="section-subtitle">Check-in · Stickers, memes & AI-generated images</div>
+    </div>
+    <span class="section-badge badge-yellow" style="margin-left:auto;">Activity 1</span>
+  </div>
+
+  <div class="sticky-grid sticky-grid-4">
+    <div class="yellow">
+      <div class="sticky-cluster">
+        <h3>😤 Annoyance & Fatigue</h3>
+        <ul>
+          <li>Claude's new design dropped the Friday before the session — weekend mood ruined</li>
+          <li>"I was very annoyed that they launched this on before my weekend started!!!" <span class="author">Wondo Jeong</span></li>
+          <li>General sense of AI fatigue — too many launches, too fast, too much to keep up with</li>
+          <li>Keeping up with AI news cited as something people want to stop doing entirely</li>
+        </ul>
+      </div>
+    </div>
+    <div class="blue">
+      <div class="sticky-cluster">
+        <h3>🤔 Confusion & Overwhelm</h3>
+        <ul>
+          <li>Participants expressed a mix of uncertainty about what AI can actually do for their specific work</li>
+          <li>"The possibilities are a bit overwhelming" <span class="author">Jose</span></li>
+          <li>"I'm still trying to figure out what's possible" <span class="author">Jose</span></li>
+          <li>Memes and AI-generated images used to express the feeling of information overload</li>
+        </ul>
+      </div>
+    </div>
+    <div class="green">
+      <div class="sticky-cluster">
+        <h3>🚀 Excitement & Curiosity</h3>
+        <ul>
+          <li>Some participants arrived energised — AI enabling things previously impossible</li>
+          <li>Excitement about vibe-coding, rapid prototyping, building functional things quickly</li>
+          <li>"What a good time to build things WORKING than just visual!" <span class="author">Wondo</span></li>
+          <li>Curiosity about what becomes possible with a Claude-based workflow <span class="author">Suanne</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pink">
+      <div class="sticky-cluster">
+        <h3>😬 The Vibe in the Room</h3>
+        <ul>
+          <li>A genuine mix — not uniformly positive or negative</li>
+          <li>AI-generated content used in the check-in itself (meta moment)</li>
+          <li>"I'm happy to see that many others are struggling with the same questions and qualms about AI as I am — I assumed everyone in this org was just super gung-ho" <span class="author">Jose</span></li>
+          <li>Shared relief at having space to voice ambivalence</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════ ACTIVITY 2 ═══════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <span class="emoji-icon">🃏</span>
+    <div>
+      <div class="section-title">Trigger Cards — "The year is 20__ and you are a human living on planet earth"</div>
+      <div class="section-subtitle">Storytelling in groups of 3 · 10 min discussion + 2 min playback · 5 cards</div>
+    </div>
+    <span class="section-badge badge-purple" style="margin-left:auto;">Activity 2</span>
+  </div>
+
+  <div class="sticky-grid sticky-grid-3" style="margin-bottom:14px;">
+
+    <div class="yellow">
+      <div class="sticky-cluster">
+        <h3>🤖 Card 1 — Decisions by AI</h3>
+        <ul>
+          <li>"bye gaIs, i will be going to New Zealand to live out my farmer dreams" 😂<span class="author">Petrina</span></li>
+          <li>"What are the biggest risks that AI will help me to decide all the design recommendations?"<span class="author">Suanne</span></li>
+          <li>"Maybe there will be anarchist groups rebelling against centralised decisions made by AI?"<span class="author">Suanne</span></li>
+          <li>"How AI criticizing its own decisions/recommendations?"<span class="author">Suanne</span></li>
+          <li>"How AI could help us to decide if this is a useless product and PLEASE DONT BUILD"<span class="author">Suanne</span></li>
+          <li>"But what is good? What is better? What is best? Who determines that?"<span class="author">Petrina</span></li>
+          <li>"We train AI... for it to then start training us... Even though the authority and responsibility lies with humans in the end?"<span class="author">Petrina</span></li>
+          <li>"Humans have EGO. We think we make better decisions ~ So we'll never concede to AI MUAHAHAHAHAHAHHAHAH"<span class="author">Reza</span></li>
+          <li>"How are we going to trust AI's decisions? Who approve AI to make decisions?"<span class="author">Suanne</span></li>
+          <li>"How do humans make judgments about AI decisions?"<span class="author">Suanne</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pink">
+      <div class="sticky-cluster">
+        <h3>🤝 Card 2 — Trust & Misunderstandings</h3>
+        <ul>
+          <li>Trust in the output — level of accuracy today is still questionable; we still need some sort of vetting</li>
+          <li>High risk vs low risk tasks — e.g. weaponisation with AI tools</li>
+          <li>A generational question: those who grow up with AI might just take it as the final output; earlier generations will question and vet it manually</li>
+          <li>Using AI data to convince stakeholders — consolidated data = higher confidence level</li>
+          <li>"Will people question your expertise if you use AI in your work?"</li>
+          <li>"Helping people understand we are only using AI as a tool, but we still use our own expertise and judgement"</li>
+          <li>"What if it only showed true or false? Then what value does it give? Nuances? Multiple perspectives we didn't consider?"</li>
+          <li>"What if it could fix misunderstandings? Can it read the nuances to identify potential areas of misunderstanding?"</li>
+          <li>"Does the role flip — i.e. they vet what we say instead?"</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="blue">
+      <div class="sticky-cluster">
+        <h3>👁️ Card 3 — Engagement & Expertise / Invisible Observer vs Machine</h3>
+        <ul>
+          <li>Scenario: We can have greater confidence and objective clarity on how to approach a problem space<span class="author">Suanne</span></li>
+          <li>"Could provide a more 'objective' or third-party view of complex processes, providing a de-politicized and de-biased POV to converge on the true pain points"<span class="author">Ansell</span></li>
+          <li>"Help teams in very complex (policy) domains be able to de-risk and move faster"<span class="author">Ansell</span></li>
+          <li>"Gain confidence that edge cases have been considered and haven't been missed out. Don't have to worry that downstream solutions aren't missing critical upstream context"<span class="author">Ansell</span></li>
+          <li>"What if AI could translate what we say to stakeholder language (e.g. if stakeholders are allergic to a certain phrasing, it can automatically translate decks to make it something palatable to them)"<span class="author">Gloria Chua</span></li>
+          <li>Scenario: Visibility makes it very easy for stakeholders to be choosy<span class="author">Suanne</span></li>
+          <li>"Stakeholders will just pick their wants from the list"<span class="author">Maw</span></li>
+          <li>Scenario: We already know what the problem is, the requirements are already there<span class="author">Suanne</span></li>
+          <li>"We wouldn't need the Discovery phase"<span class="author">Selig</span></li>
+          <li>"If AI made things understandable, we would have less back and forth requirement clarifications with Ops / understanding of as-is processes"<span class="author">Zoe Ng</span></li>
+          <li>"The design process might change (we can start with design first then work backwards)"<span class="author">Priya</span></li>
+          <li>Scenario: We focus a lot more on divergence, resonance, and work backwards to see if it addresses user needs<span class="author">Suanne</span></li>
+          <li>"There could be a one man product team who is doing everything (Design, code, PM)"<span class="author">Priya</span></li>
+          <li>Scenario: We can track what's going on over time<span class="author">Suanne</span></li>
+          <li>"What if AI could keep a pulse check on a team / class and figure out what the emotional needs are at any point"<span class="author">Gloria Chua</span></li>
+          <li>Scenario: User-led products — Build your own dashboards to pull data / Designers design more tooling for users and less "products"<span class="author">Suanne</span></li>
+          <li>"What if we used simulations to figure out / anticipate how the public may or may not react to certain ideas, policy changes, prototypes etc."<span class="author">Gloria Chua</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="orange">
+      <div class="sticky-cluster">
+        <h3>🧠 Card 4 — Psychology & Power</h3>
+        <ul>
+          <li>"Do we care enough about ethics when building products?"<span class="author">Erin Xie</span></li>
+          <li>"Depends on the model/owners whether they include empathy, ethics and psychology?"<span class="author">Petrina</span></li>
+          <li>"every human has a +1, a companion, their 'second brain'"<span class="author">Reza Ilmi</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="green">
+      <div class="sticky-cluster">
+        <h3>🔭 Card 5 — Framing & Intelligence</h3>
+        <p style="font-size:12px; color:#666; font-style:italic; margin:8px 0 0;">No participant responses were added to this card during the session.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════ ACTIVITY 4 (CHECK-OUT) ═══════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <span class="emoji-icon">🌱</span>
+    <div>
+      <div class="section-title">What skills, tastes, or core principles shouldn't we lose as designers?</div>
+      <div class="section-subtitle">Check-Out · 5 min</div>
+    </div>
+    <span class="section-badge badge-green" style="margin-left:auto;">Activity 4</span>
+  </div>
+
+  <div class="sticky-grid sticky-grid-3">
+    <div class="yellow">
+      <div class="sticky-cluster">
+        <h3>⚖️ Decision-Making</h3>
+        <ul>
+          <li>Own our decisions; take responsibility and ownership<span class="author">Petrina, Erin</span></li>
+          <li>Ability to discern between a good and bad idea<span class="author">Gloria</span></li>
+          <li>Deciding what to build and what not to build<span class="author">Jocelyn</span></li>
+          <li>Read human behaviour, non-rational decisions and motivations<span class="author">Ansell</span></li>
+          <li>Think critically; always challenge/question things<span class="author">Petrina, Joanne</span></li>
+          <li>Nuances and grey areas — can't be abstracted into pure data<span class="author">Jose</span></li>
+          <li>Be judgmental on AI outcomes, especially for high-stakes decisions<span class="author">Luke, Wondo</span></li>
+          <li>Design is a spectrum, not black/white<span class="author">Rebecca</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pink">
+      <div class="sticky-cluster">
+        <h3>🤝 Human ↔ Human Interaction</h3>
+        <ul>
+          <li>Ability to build relationships with stakeholders and peers<span class="author">Gloria</span></li>
+          <li>Empathy, relating to situations; social interactions<span class="author">Maw, Erin</span></li>
+          <li>Advocating what users would 'feel' using all human signals<span class="author">Wondo</span></li>
+          <li>"Stakeholders trust you the designer more than AI"<span class="author">Joanne</span></li>
+          <li>"Being human. Having empathy. Understanding how relationships work."<span class="author">Yimun</span></li>
+          <li>"Compassion and heart bring meaning, purpose and clarity to our work"<span class="author">Suanne</span></li>
+          <li>Reading between the lines; questioning existing assumptions<span class="author">Jocelyn</span></li>
+        </ul>
+        <div style="margin-top:10px; background:#ffe0ec; border-radius:6px; padding:8px 10px;">
+          <div style="font-size:11.5px; color:#8c2040; font-style:italic;">"I wonder if there will be a day that AI can be more human than us — empathy could be learnt or emulated. Like psychopaths." — Pui Fang</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blue">
+      <div class="sticky-cluster">
+        <h3>🎨 Design & Soft Skills</h3>
+        <ul>
+          <li>Strategic thinking, critical thinking, problem solving<span class="author">Erin</span></li>
+          <li>Communicating and getting buy-in from teammates and stakeholders<span class="author">Selig</span></li>
+          <li>Our individual product taste — a strong differentiator between products<span class="author">Priya</span></li>
+          <li>Adapting to how users' expectations change as they also use AI<span class="author">Pui Fang</span></li>
+          <li>"Taste is nurtured — if not, everything else looks bad or similar"<span class="author">Zoe</span></li>
+          <li>Our sense of curiosity<span class="author">Priya</span></li>
+          <li>"AI is built for efficiency. Designers are trained to come up with creative solutions that differentiate."<span class="author">Wondo</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="green">
+      <div class="sticky-cluster">
+        <h3>🌀 Dealing with Complexity</h3>
+        <ul>
+          <li>Being able to interpret, sensemaking and make a choice<span class="author">Suanne</span></li>
+          <li>Connecting dots between seemingly irrelevant things<span class="author">Jocelyn</span></li>
+          <li>Discerning nuances through observation, reading human behaviour, self-awareness<span class="author">Zoe</span></li>
+          <li>"Users don't know what they want — they can't tell AI exactly. It's our job to discover that."<span class="author">Yimun</span></li>
+        </ul>
+        <div style="margin-top:10px; background:#d8f0e0; border-radius:6px; padding:8px 10px;">
+          <div style="font-size:11px; color:#2d5e3a; font-style:italic;">Reza's framework: "Even if LLMs become so good — what's still useful is the complex nuance of all 5 human senses. E.g. users say 'good' but their face shows subtle discomfort."</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="orange">
+      <div class="sticky-cluster">
+        <h3>✨ Hope & Reinventing Ourselves</h3>
+        <ul>
+          <li>Optimism, lightness, joy; energy and force for change<span class="author">Suanne</span></li>
+          <li>Sense of agency — "confidence we can shape things rather than be shaped"<span class="author">Gloria</span></li>
+          <li>"Having fun! What a good time to build things WORKING, not just visual."<span class="author">Wondo</span></li>
+          <li>Growth mindset, lifelong learning — "don't assume, don't subsume"<span class="author">Petrina</span></li>
+          <li>Comfort with unlearning and relearning; ADAPTING WHEN THINGS CHANGE<span class="author">Erin, Joanne</span></li>
+          <li>Learning and unlearning ways of working to stay relevant<span class="author">Zoe</span></li>
+          <li>"This tech isn't going away. Sessions like this with peers help us find ways to engage with it properly."<span class="author">Jose</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="purple">
+      <div class="sticky-cluster">
+        <h3>🔮 Creative Ideas</h3>
+        <ul>
+          <li>Creativity; thinking out of the box (of the laptop!)<span class="author">Petrina</span></li>
+          <li>Drawing inspiration from different contexts<span class="author">Jocelyn</span></li>
+          <li>"Keep building an internal library of what good looks like — your own personal taste and craft — so you don't blindly say yes to what AI comes up with"<span class="author">Jose</span></li>
+          <li>"AI generates outcomes based on patterns it studied, built for efficiency. Designers are trained to come up with creative solutions that differentiate — better, more delightful."<span class="author">Wondo</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════ Q1 / ACTIVITY 3.1 ═══════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <span class="emoji-icon">🚀</span>
+    <div>
+      <div class="section-title">What design work couldn't you do without AI?</div>
+      <div class="section-subtitle">Solo Post-it · Q1</div>
+    </div>
+    <span class="section-badge badge-green" style="margin-left:auto;">Activity 3.1</span>
+  </div>
+
+  <div class="sticky-grid sticky-grid-4">
+    <div class="green">
+      <div class="sticky-cluster">
+        <h3>⚡ Prototyping & Building</h3>
+        <ul>
+          <li>Generate a lot of ideas or prototypes in a very short span of time<span class="author">Petrina</span></li>
+          <li>Functional prototype within minutes of an idea<span class="author">Gloria</span></li>
+          <li>Churn out interactive prototypes in, like, an hour<span class="author">Jose</span></li>
+          <li>Build an app in 5 mins<span class="author">Erin</span></li>
+          <li>Advanced animations in some interactions<span class="author">Jose</span></li>
+          <li>Work in the codebase with engineers; making things work in a very short period<span class="author">Wondo</span></li>
+          <li>Vibe-coding<span class="author">Petrina</span></li>
+          <li>Debug code / check for better refactors<span class="author">Yimun</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="blue">
+      <div class="sticky-cluster">
+        <h3>🔬 Research & Synthesis</h3>
+        <ul>
+          <li>Synthesising/clustering open-ended survey questions faster<span class="author">Joanne</span></li>
+          <li>Desk research on policies/scheme requirements & social community responses<span class="author">Luke</span></li>
+          <li>Analyse large datasets or open-ended questions quickly<span class="author">Ansell</span></li>
+          <li>Extract themes from wide range of documents (NotebookLM)<span class="author">Ansell</span></li>
+          <li>Complex data visualisation and cross-tab analysis<span class="author">Ansell</span></li>
+          <li>Synthesise large info with extensive context for a quick overview<span class="author">Erin</span></li>
+          <li>Sharpen research questions to match objective and intent<span class="author">Zoe</span></li>
+          <li>Synthesise large amounts of data quickly<span class="author">Rebecca</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="yellow">
+      <div class="sticky-cluster">
+        <h3>💡 Creative & Strategic</h3>
+        <ul>
+          <li>Help tweak language and tone; assess ideas and thoughts<span class="author">Joanne</span></li>
+          <li>UX copy suggestions; framing insights & strategic narratives<span class="author">Pui Fang</span></li>
+          <li>Brainstorm variations I haven't considered; critique my approach from all angles<span class="author">Priya</span></li>
+          <li>Strategy sparring partner when people's time is scarce<span class="author">Gloria</span></li>
+          <li>Comb 1000+ sources for quotes from ministers/leaders<span class="author">Gloria</span></li>
+          <li>Executive coaching for tricky interpersonal situations<span class="author">Gloria</span></li>
+          <li>Meeting transcription and summarisation<span class="author">Selig</span></li>
+          <li>Design critic; feedback on design<span class="author">Maw</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pink">
+      <div class="sticky-cluster">
+        <h3>✨ Notable Quotes</h3>
+        <ul style="gap: 10px;">
+          <li style="padding-left:0; font-style: italic; font-size: 12px; color: #7a3050;">"I mean we didn't have AI in the past and we did design work" <span class="author">Petrina</span></li>
+          <li style="padding-left:0; font-style: italic; font-size: 12px; color: #7a3050;">"The reminder not to focus on what AI can't do yet, but on what AI can help me do that I cannot do today" <span class="author">Suanne</span></li>
+          <li style="padding-left:0; font-style: italic; font-size: 12px; color: #7a3050;">"Given a long enough time scale, nothing." <span class="author">Jose</span></li>
+          <li style="padding-left:0; font-style: italic; font-size: 12px; color: #7a3050;">"I feel like AI can do strategy sparring better than me for my team" <span class="author">Gloria</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════ Q2 ═══════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <span class="emoji-icon">⏱️</span>
+    <div>
+      <div class="section-title">If AI gave you back 30% of your week, what would you stop doing first?</div>
+      <div class="section-subtitle">Solo Post-it · Q2</div>
+    </div>
+    <span class="section-badge badge-yellow" style="margin-left:auto;">Activity 3.2</span>
+  </div>
+
+  <div class="sticky-grid sticky-grid-3">
+    <div class="yellow">
+      <div class="sticky-cluster">
+        <h3>📅 Unproductive Meetings</h3>
+        <ul>
+          <li>Attending long, inefficient meetings with no conclusion or next steps<span class="author">Petrina, Yvette, Luke, Yimun, Maw, Selig, Suanne, Rebecca, Reza</span></li>
+          <li>Status meetings that should've been a Slack message<span class="author">Reza</span></li>
+          <li>"0 value" meetings<span class="author">Erin</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="orange">
+      <div class="sticky-cluster">
+        <h3>📝 Documentation & Notes</h3>
+        <ul>
+          <li>Documentation; cross-checking DS components when designing<span class="author">Joanne</span></li>
+          <li>Writing wordy docs nobody reads; writing notes<span class="author">Luke, Jose</span></li>
+          <li>Cleaning up meeting notes; gathering info across sources<span class="author">Jocelyn</span></li>
+          <li>Detailed note-taking; slide decks<span class="author">Ansell</span></li>
+          <li>Documenting, organising docs/files, managing calendar<span class="author">Erin</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="blue">
+      <div class="sticky-cluster">
+        <h3>🎨 Design Ops & Manual Work</h3>
+        <ul>
+          <li>Generating new (not very different) designs from existing Figma components by hand<span class="author">Petrina, Priya</span></li>
+          <li>Drawing all possible flows/edge cases; packaging design specs devs won't read<span class="author">Reza</span></li>
+          <li>Making small design updates for launch; coordinating changes across workstreams<span class="author">Pui Fang</span></li>
+          <li>Justifying design decisions to external stakeholders<span class="author">Pui Fang</span></li>
+          <li>Reviewing portfolios one by one<span class="author">Wondo</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pink">
+      <div class="sticky-cluster">
+        <h3>🗂️ Admin & Comms</h3>
+        <ul>
+          <li>Bureaucratic paperwork — contract renewals, equipment requests, writing JDs<span class="author">Gloria</span></li>
+          <li>Organise/schedule/reschedule meetings; staying on top of deadlines<span class="author">Gloria</span></li>
+          <li>Checking email; Slack/email follow-ups<span class="author">Suanne, Wondo, Reza</span></li>
+          <li>Sorting out Workday items; saving and organising bookmarks<span class="author">Jose</span></li>
+          <li>Cross-platform transfers: G-Suite → SOE, Slack → Teams<span class="author">Suanne</span></li>
+          <li>Cleaning up participant pool lists<span class="author">Zoe</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="purple">
+      <div class="sticky-cluster">
+        <h3>📊 Presentation Decks</h3>
+        <ul>
+          <li>Doing presentation/insight decks<span class="author">Luke, Priya, Ansell, Wondo</span></li>
+        </ul>
+        <div style="margin-top:14px;">
+          <h3 style="border-top: none;">🔁 Keeping Up with AI News</h3>
+          <ul style="margin-top:8px;">
+            <li>Worrying about AI updates / following AI news<span class="author">Maw, Wondo</span></li>
+            <li>"I would be practising how to use new AI tools instead"<span class="author">Selig</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="green">
+      <div class="sticky-cluster">
+        <h3>🔮 What they'd do instead</h3>
+        <ul>
+          <li>"I don't mind giving up final refinements for high fidelity if I can spend more time solving the core problems"<span class="author">Suanne</span></li>
+          <li>"I'll spend more time exploring different concepts and talking them through end users"<span class="author">Priya</span></li>
+          <li>"I want a bigger whitespace to think about problems from more angles"<span class="author">Suanne</span></li>
+          <li>"I'd spend more time just ideating"<span class="author">Priya</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════ Q3 ═══════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <span class="emoji-icon">🚧</span>
+    <div>
+      <div class="section-title">Why is AI not helping you do this work yet?</div>
+      <div class="section-subtitle">Solo Post-it · Q3</div>
+    </div>
+    <span class="section-badge badge-red" style="margin-left:auto;">Activity 3.3</span>
+  </div>
+
+  <div class="sticky-grid sticky-grid-3">
+    <div class="pink">
+      <div class="sticky-cluster">
+        <h3>🤝 Trust & Accuracy</h3>
+        <ul>
+          <li>AI tends to always agree with the prompter even after asking it to be objective<span class="author">Rebecca</span></li>
+          <li>Not sure if it'll produce accurate results or I'll waste more time cleaning up errors<span class="author">Priya</span></li>
+          <li>Don't trust AI enough to clean up notes without omitting critical info<span class="author">Jocelyn</span></li>
+          <li>AI hallucinations<span class="author">Yimun</span></li>
+          <li>AI is helping like 20% of the time doing up decks<span class="author">Priya</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="orange">
+      <div class="sticky-cluster">
+        <h3>🔐 Security & Privacy</h3>
+        <ul>
+          <li>Security access; can't put Confidential or restricted data on Gamma<span class="author">Ansell, Jocelyn</span></li>
+          <li>Gov systems + security limitations<span class="author">Suanne, Luke</span></li>
+          <li>Doesn't exist end-to-end in intranet environment<span class="author">Luke</span></li>
+          <li>Disjointed workflows — switching from Mac to GSIB, juggling different tools<span class="author">Zoe</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="yellow">
+      <div class="sticky-cluster">
+        <h3>⚙️ Setup Complexity</h3>
+        <ul>
+          <li>Don't have the tools/knowledge to set it up<span class="author">Jocelyn</span></li>
+          <li>Not sure how to integrate into our work docs to allow automation<span class="author">Selig</span></li>
+          <li>Limited prompting knowledge<span class="author">Selig</span></li>
+          <li>Too many new releases to keep up with<span class="author">Selig</span></li>
+          <li>The possibilities are a bit overwhelming<span class="author">Jose</span></li>
+          <li>Awkward to have Transcribe ready to go<span class="author">Ansell</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="blue">
+      <div class="sticky-cluster">
+        <h3>🏗️ Infrastructure Barriers</h3>
+        <ul>
+          <li>No centralised memory to store docs with varying formats or access to everything<span class="author">Jocelyn</span></li>
+          <li>Can't do a team setup with free tiers or basic paid tiers<span class="author">Gloria</span></li>
+          <li>I don't have the paid licence<span class="author">Jose</span></li>
+          <li>Ran out of tokens<span class="author">Yimun</span></li>
+          <li>AI can't read our Design System well — always something OFF<span class="author">Petrina</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="green">
+      <div class="sticky-cluster">
+        <h3>👥 Human Decisions</h3>
+        <ul>
+          <li>Decisions are made by people<span class="author">Yvette</span></li>
+          <li>Human–human collaborations/alignment is still the bottleneck<span class="author">Reza</span></li>
+          <li>"I don't want to outsource relationship-building to AI"<span class="author">Gloria</span></li>
+          <li>People still prefer to have calls and meetings<span class="author">Yimun</span></li>
+          <li>Hard for AI to understand human dynamics that are constantly evolving<span class="author">Gloria</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="purple">
+      <div class="sticky-cluster">
+        <h3>🔄 Org Readiness</h3>
+        <ul>
+          <li>"Technically most of the above can be done by AI — I just didn't set up the automation flow, or it's not yet embraced by others"<span class="author">Wondo</span></li>
+          <li>"By telling AI accurately, I might have completed it myself"<span class="author">Maw</span></li>
+          <li>AI requires constant prompting to generate usable outputs from the start<span class="author">Selig</span></li>
+          <li>"I think it's possible! Especially if we shift towards a more Claude-based workflow"<span class="author">Suanne</span></li>
+        </ul>
+        <div style="margin-top:10px; background:#ede0ff; border-radius:6px; padding:8px 10px;">
+          <div style="font-family:'Caveat',cursive; font-size:13px; color:#6020a0; font-weight:700; margin-bottom:4px;">💡 Feature Request</div>
+          <div style="font-size:11.5px; color:#555;">A bot version of Transcribe (like Fireflies.ai or Otter.ai) that auto-joins all Teams meetings — Ansell</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════ TENSIONS ═══════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <span class="emoji-icon">⚡</span>
+    <div>
+      <div class="section-title">Key Tensions Across the Session</div>
+      <div class="section-subtitle">Unresolved, but worth naming</div>
+    </div>
+  </div>
+
+  <div class="tensions-grid">
+    <div class="tension-card">
+      <div class="tension-label">AI as multiplier ↔ AI as crutch</div>
+      <p>"I mean we didn't have AI in the past and we did design work" (Petrina) · "By telling AI accurately, I might have completed it myself" (Maw)</p>
+    </div>
+    <div class="tension-card">
+      <div class="tension-label">Efficiency ↔ Differentiation</div>
+      <p>"AI is built for efficiency. Designers are trained to come up with creative solutions that differentiate from existing patterns." (Wondo, Jose)</p>
+    </div>
+    <div class="tension-card">
+      <div class="tension-label">Trust ↔ Delegation</div>
+      <p>"AI tends to always agree with the prompter — trust issues" (Rebecca) · "I don't want to outsource relationship-building to AI" (Gloria)</p>
+    </div>
+    <div class="tension-card">
+      <div class="tension-label">Technical Possibility ↔ Org Readiness</div>
+      <p>"Technically most of this can be done by AI — it's just not set up or embraced" (Wondo) · "I think it's possible if we shift to a Claude-based workflow" (Suanne)</p>
+    </div>
+    <div class="tension-card">
+      <div class="tension-label">Individual Capability ↔ Institutional Constraint</div>
+      <p>Suanne ("possible with a Claude-based workflow") vs. Luke ("doesn't exist e2e in intranet environment") · gov security limitations</p>
+    </div>
+    <div class="tension-card">
+      <div class="tension-label">Security ↔ Utility</div>
+      <p>Can't put Confidential/restricted data into AI tools · gov systems security limitations · disjointed Mac/GSIB workflows (Ansell, Jocelyn, Suanne, Luke)</p>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ═══════════════════════════════ TAKEAWAYS ═══════════════════════════════ -->
+<div class="section">
+  <div class="section-header">
+    <span class="emoji-icon">💬</span>
+    <div>
+      <div class="section-title">Key Takeaways</div>
+      <div class="section-subtitle">AI-synthesised + facilitator synthesis</div>
+    </div>
+  </div>
+
+  <div class="takeaway-grid">
+    <div class="takeaway-card">
+      <div class="num">01</div>
+      <p><strong>AI is already a real accelerator</strong> for synthesis, ideation, prototyping, and research — but primarily as a personal tool, not yet embedded in team workflows.</p>
+    </div>
+    <div class="takeaway-card">
+      <div class="num">02</div>
+      <p><strong>The biggest shared pain is meetings.</strong> Almost everyone would give up unproductive meetings first — an immediately actionable area for AI-assisted async communication.</p>
+    </div>
+    <div class="takeaway-card">
+      <div class="num">03</div>
+      <p><strong>The adoption gap isn't about willingness — it's about setup, security, and trust.</strong> Gov security constraints, no centralised memory, and limited prompting knowledge are the main practical blockers.</p>
+    </div>
+    <div class="takeaway-card">
+      <div class="num">04</div>
+      <p><strong>The Design System integration problem is specific and recurring.</strong> AI can't reliably read or apply the team's DS, making correction costlier than doing it manually.</p>
+    </div>
+    <div class="takeaway-card">
+      <div class="num">05</div>
+      <p><strong>Designers want to protect judgment, taste, empathy, and the ability to read what isn't said.</strong> Human relationships and high-stakes decisions should stay human — not out of fear, but because that's where value compounds.</p>
+    </div>
+    <div class="takeaway-card">
+      <div class="num">06</div>
+      <p><strong>The mood was exploratory, not anxious.</strong> Multiple participants (Jose, Suanne, Petrina) expressed optimism about adapting — with the caveat that the team needs structured space like this session to figure it out together.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+<div style="text-align:center; margin-top: 48px; padding-top: 24px; border-top: 2px dashed #e0d4c4;">
+  <div style="font-family:'Caveat',cursive; font-size:18px; color:#bbb;">AI AND I: A Conversation · April 2026</div>
+  <div style="font-size:11px; color:#ccc; margin-top:6px;">Synthesised from FigJam board exports · 19 participants</div>
+</div>
+
+</body>
+</html>
